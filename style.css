@@ -1,0 +1,691 @@
+/* ============================================
+   GLOBAL STYLES & COLOR THEME
+   ============================================ */
+
+:root {
+    --primary-color: #D4698E;      /* Soft maroon/rose */
+    --secondary-color: #E8B8D0;    /* Soft pink */
+    --accent-color: #FFF5F7;       /* Very light pink */
+    --dark-text: #3D2645;          /* Dark maroon */
+    --cream: #FAF7F2;              /* Cream */
+    --gold: #C9A877;               /* Gold accent */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    position:relative;
+    z-index:0;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.35), transparent 18%),
+                radial-gradient(circle at bottom right, rgba(255,255,255,0.28), transparent 15%),
+                linear-gradient(-45deg, #ffb6c1 0%, #ffd1dc 25%, #f7c2ef 50%, #b9d6ff 75%, #f5c4ff 100%);
+    background-size: 400% 400%, 400% 400%, 400% 400%;
+    animation:bgMove 18s ease infinite;
+}
+
+body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.20) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,0.14) 1px, transparent 1px);
+    background-size: 60px 60px, 120px 120px;
+    opacity: 0.45;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%, 0% 50%, 0% 50%;}
+    50%{background-position:100% 50%, 100% 50%, 100% 50%;}
+    100%{background-position:0% 50%, 0% 50%, 0% 50%;}
+}
+.envelope::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,.5),
+        transparent
+    );
+    transform:translateX(-100%);
+    animation:shine 4s infinite;
+}
+
+@keyframes shine{
+    100%{
+        transform:translateX(200%);
+    }
+}
+
+/* CUSTOMIZE: Ganti path foto background di atas dengan file foto Anda */
+
+/* ============================================
+   FLOATING HEARTS ANIMATION (Background)
+   ============================================ */
+
+.hearts-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.3;
+    animation: float-up 8s infinite ease-in;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(30px);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   MUSIC PLAYER BUTTON
+   ============================================ */
+
+.music-player {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 100;
+}
+
+.music-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 105, 142, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(212, 105, 142, 0.6);
+}
+
+.music-btn.playing::after {
+    content: '';
+    animation: pulse 0.6s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 105, 142, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(212, 105, 142, 0);
+    }
+}
+
+/* Responsive music button untuk mobile */
+@media (max-width: 768px) {
+    .music-player {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .music-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+
+/* ============================================
+   SECTION 1: LETTER ANIMATION
+   ============================================ */
+
+.letter-section {
+background:#fffdf8;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.15);
+    max-width:700px;
+
+}
+
+.envelope-container {
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+/* Envelope Styling */
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: white;
+    border: 2px solid var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(212, 105, 142, 0.2);
+    position: relative;
+    transition: all 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.envelope.opened {
+    transform: rotateX(180deg) scale(1.02);
+    opacity: 0;
+    pointer-events: none;
+    animation: envelope-open 0.8s ease forwards;
+}
+
+@keyframes envelope-open {
+    from {
+        transform: rotateX(0deg) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: rotateX(180deg) scale(1.02);
+        opacity: 0;
+    }
+}
+
+.envelope-front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 8px;
+}
+
+.envelope-flap {
+    width: 300px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    position: absolute;
+    top: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    animation: envelope-bounce 0.8s ease-in-out infinite;
+    transform-origin: top;
+}
+
+@keyframes envelope-bounce {
+    0%, 100% {
+        transform: rotateX(0deg);
+    }
+    50% {
+        transform: rotateX(-15deg);
+    }
+}
+
+.envelope-body {
+    z-index: 2;
+    text-align: center;
+}
+
+.envelope-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--dark-text);
+    font-weight: 700;
+    animation: pulse-text 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Letter Content (appears after click) */
+.letter-content {
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.8s ease 0.3s;
+    animation: fadeInUp 1s ease 0.5s forwards;
+}
+
+.letter-content.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-paper {
+    background: white;
+    padding: 60px 40px 40px;
+    max-width: 600px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(212, 105, 142, 0.15);
+    border-top: 8px solid var(--primary-color);
+}
+
+.letter-photo {
+    opacity: 0;
+    max-width: 100%;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(212, 105, 142, 0.15);
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+    display: none;
+}
+
+.letter-photo.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: photoReveal 0.8s ease forwards;
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-photo img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    height: auto;
+    filter: drop-shadow(0 15px 30px rgba(212, 105, 142, 0.18));
+}
+
+.letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.letter-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 2px;
+    background: rgba(212, 105, 142, 0.6);
+    transform: translate(-50%, -50%);
+    animation: titleShine 2.2s ease-in-out infinite;
+}
+
+@keyframes titleShine {
+    0% { width: 0; opacity: 0; }
+    40% { width: 60%; opacity: 0.8; }
+    70% { width: 0; opacity: 0; }
+    100% { width: 0; opacity: 0; }
+}
+
+.letter-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--dark-text);
+    margin-bottom: 30px;
+    min-height: 150px;
+    font-weight: 300;
+}
+
+.letter-signature {
+    text-align: right;
+    color: var(--primary-color);
+    font-style: italic;
+    margin-top: 30px;
+}
+
+/* Continue Button */
+.continue-btn {
+    display: block;
+    margin: 30px auto 0;
+    padding: 12px 40px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 105, 142, 0.3);
+}
+
+.continue-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(212, 105, 142, 0.4);
+}
+
+.continue-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.continue-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.35), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.continue-btn:hover::before {
+    opacity: 1;
+}
+
+/* Responsive Letter Section */
+@media (max-width: 768px) {
+    .envelope {
+        width: 200px;
+        height: 140px;
+    }
+
+    .envelope-flap {
+        width: 200px;
+        height: 70px;
+    }
+
+    .letter-paper {
+        padding: 40px 25px 30px;
+        margin: 20px;
+    }
+
+    .letter-title {
+        font-size: 1.5rem;
+    }
+
+    .letter-text {
+        font-size: 0.95rem;
+    }
+}
+
+/* ============================================
+   SECTION 2: PHOTO GALLERY
+   ============================================ */
+
+.gallery-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--cream), var(--accent-color));
+    padding: 80px 20px;
+    z-index: 2;
+    position: relative;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 60px;
+    font-weight: 700;
+}
+
+/* Gallery Grid - Responsive CSS Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gallery-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* Gallery Items */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(212, 105, 142, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* Staggered animation untuk setiap item */
+.gallery-item:nth-child(1) { animation-delay: 0s; }
+.gallery-item:nth-child(2) { animation-delay: 0.15s; }
+.gallery-item:nth-child(3) { animation-delay: 0.3s; }
+.gallery-item:nth-child(4) { animation-delay: 0.45s; }
+.gallery-item:nth-child(5) { animation-delay: 0.6s; }
+.gallery-item:nth-child(6) { animation-delay: 0.75s; }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, transparent, rgba(61, 38, 69, 0.8));
+    padding: 20px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-caption {
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Gallery item initial state (hidden, akan di-trigger oleh Intersection Observer) */
+.gallery-item.hidden {
+    opacity: 0;
+    animation: none;
+}
+
+.gallery-item.visible {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* ============================================
+   LIGHTBOX MODAL
+   ============================================ */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    animation: fadeInModal 0.3s ease;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.lightbox.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.lightbox-image {
+    max-width: 90vw;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 8px;
+    animation: scaleIn 0.4s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.lightbox-caption {
+    color: white;
+    margin-top: 20px;
+    font-size: 1.1rem;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    animation: fadeIn 0.5s ease 0.1s backwards;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 300;
+}
+
+.lightbox-close:hover {
+    transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+    .lightbox-image {
+        max-width: 95vw;
+        max-height: 60vh;
+    }
+
+    .lightbox-close {
+        font-size: 2rem;
+        right: 15px;
+        top: 15px;
+    }
+
+    .lightbox-caption {
+        font-size: 0.95rem;
+    }
+}
+
+/* ============================================
+   GENERAL RESPONSIVE
+   ============================================ */
+
+@media (max-width: 480px) {
+    :root {
+        font-size: 14px;
+    }
+
+    .gallery-section {
+        padding: 40px 15px;
+    }
+}

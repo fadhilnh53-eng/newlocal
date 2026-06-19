@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary 💌</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+<body>
+    <!-- Background Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <!-- Music Player Button -->
+    <div class="music-player">
+        <button id="musicToggle" class="music-btn" title="Toggle Music">
+            <span class="music-icon">🎵</span>
+        </button>
+        <audio id="backgroundMusic" loop preload="auto">
+            <!-- CUSTOMIZE: Ganti src dengan link musik Anda (gunakan URL musik yang tersedia online atau upload file musik.mp3 ke folder yang sama) -->
+            <source src="Backstreet Boys - Shape of My Heart (Lyrics) [uAHVcGX2A7M] (1).mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- SECTION 1: Love Letter Animation -->
+    <section class="letter-section" id="letterSection">
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="envelope-front">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-body">
+                        <p class="envelope-text">Tap untuk buka</p>
+                    </div>
+                </div>
+                <div class="envelope-back"></div>
+            </div>
+        </div>
+
+        <!-- Hidden Love Letter (appears after envelope click) -->
+        <div class="letter-content" id="letterContent">
+            <div class="letter-paper">
+                <div class="letter-photo" id="letterPhoto">
+                    <!-- CUSTOMIZE: Ganti src foto dengan foto kamu di folder "yang ituuu" -->
+                    <img src="yang%20ituuu/WhatsApp Image 2025-11-16 at 22.44.27.jpeg" alt="Foto Kita">
+                </div>
+                <h1>Untuk Orang Terkasih</h1>
+                <!-- CUSTOMIZE: Ganti placeholder text di bawah dengan surat cinta Anda -->
+                <p class="letter-text" id="typewriterText"></p>
+                <p class="letter-signature">
+                    Dengan segenap hati,<br>
+                    <!-- CUSTOMIZE: Ganti "Nama Anda" dengan nama Anda -->
+                    Hafiz
+                </p>
+            </div>
+            <button class="continue-btn" id="continueBtn">Lanjut →</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Photo Gallery -->
+    <section class="gallery-section" id="gallerySection">
+        <div class="gallery-container">
+            <h2 class="gallery-title">Kenangan Indah Kamu</h2>
+                       <!-- CUSTOMIZE: Tambah/kurangi item galeri sesuai kebutuhan. Ganti src dengan foto Anda -->
+            <div class="gallery-grid" id="galleryGrid">
+                <div class="gallery-item" data-image="yang%20ituuu/WhatsApp Image 2025-10-04 at 21.30.38.jpeg" data-caption="Momen Pertama Kita - Juni 2025">
+                    <img src="yang%20ituuu/pertemuan pertama.jpeg" alt="Kenangan 1">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Momen Pertama Kita</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/IMG-20250622-WA0008.jpg" data-caption="Momen Spesial - Juni 2025">
+                    <img src="yang%20ituuu/vidcal.jpeg" alt="Kenangan 2">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Video Call Malam</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/IMG-20250626-WA0054.jpg" data-caption="Kenangan Indah - Juni 2025">
+                    <img src="yang%20ituuu/foto bareng lebaran.jpeg" alt="Kenangan 3">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Liburan Hari Raya di Golden</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/IMG-20250716-WA0069.jpg" data-caption="Saat Bersama - Juli 2025">
+                    <img src="yang%20ituuu/foto sakit .jpeg" alt="Kenangan 4">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Saat Kamu Lagi Sakit</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/WhatsApp Image 2025-10-12 at 09.32.45.jpeg" data-caption="Selfie Berdua - Juli 2025">
+                    <img src="yang%20ituuu/WhatsApp Image 2025-09-09 at 07.08.04.jpeg" alt="Kenangan 5">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Selfie Manis</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/IMG-20250731-WA0054.jpg" data-caption="Masa Depan Cerah Bersama - Juli 2025">
+                    <img src="yang%20ituuu/masa depan.jpeg" alt="Kenangan 6">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Masa Depan Cerah</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/IMG-20250731-WA0054.jpg" data-caption="Masa Depan Cerah Bersama - Juli 2025">
+                    <img src="yang%20ituuu/bank bca.jpeg" alt="Kenangan 6">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Pegawai Bank BCA</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/IMG-20250731-WA0054.jpg" data-caption="Masa Depan Cerah Bersama - Juli 2025">
+                    <img src="yang%20ituuu/hadiah pertama.jpeg" alt="Kenangan 6">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Couplean Nihhh!</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-image="yang%20ituuu/IMG-20250731-WA0054.jpg" data-caption="Masa Depan Cerah Bersama - Juli 2025">
+                    <img src="yang%20ituuu/WhatsApp Image 2025-11-01 at 20.45.47.jpeg" alt="Kenangan 6">
+                    <div class="gallery-overlay">
+                        <p class="gallery-caption">Tas Baru Nihhh!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal untuk Foto -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-image" id="lightboxImage" src="" alt="">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
